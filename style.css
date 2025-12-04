@@ -1,0 +1,525 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Import decorative and UI fonts for headings and song titles */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@800&display=swap');;
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-image: url('https://i.pinimg.com/1200x/8e/77/45/8e7745cacb76b7eb46267126e6bfeec1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Cinzel', serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: transparent;
+    backdrop-filter: none;
+    z-index: 1000;
+    padding: 0;
+}
+
+.nav-container {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+}
+
+.logo {
+    color: #d2c4ae;
+    font-size: 1.9em;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    text-transform: none;
+    font-family: 'Shippori Mincho B1';
+}
+
+.logo:hover {
+    color: #ffeccf;
+    transform: scale(1.05);
+    font-family: 'Shippori Mincho B1';
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-link:hover {
+    color: #d2c4ae;
+    transform: translateY(-2px);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #d2c4ae;
+    transition: width 0.3s ease-in-out;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.container {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.5) 0%, rgba(45, 45, 45, 0.5) 100%), url('bgs.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #d4af37;
+    padding: 80px 40px 40px;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9);
+}
+
+.home-title {
+    font-size: 4.5em;
+    margin-bottom: 20px;
+    animation: slideAndFade 1.2s ease-in-out forwards;
+    color: #ffeccf;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-family: 'Georgia', serif;
+    text-transform: uppercase;
+}
+
+.home-subtitle {
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    animation: slideAndFade 1.4s ease-in-out forwards;
+    color: #d2c4ae;
+    font-weight: 700;
+    font-style: italic;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.home-description {
+    font-size: 1.2em;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 2;
+    animation: slideAndFade 1.6s ease-in-out forwards;
+    color: #d2c4ae;
+    font-family: 'Georgia', serif;
+    font-weight: 300;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+section {
+    /* Make sections size to their content (match About's height) */
+    min-height: auto;
+    display: block;
+    padding: 60px 40px;
+    background: #403535;
+    color: #ffeccf;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Section background variations using the palette */
+section:nth-of-type(1) {
+    background: #403535;
+}
+
+section:nth-of-type(2) {
+    background: #294023;
+}
+
+section:nth-of-type(3) {
+    background: #6f553f;
+}
+
+section:nth-of-type(4) {
+    background: #403535;
+}
+
+section:nth-of-type(5) {
+    background: #294023;
+}
+
+section h2 {
+    color: #ffeccf;
+    margin-bottom: 20px;
+    font-size: 2.6em;
+    letter-spacing: 1px;
+    font-weight: 900;
+    font-family: 'Cinzel', serif;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Specific styling for the 'Gallery' heading */
+#gallery h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 2.6em;
+    text-transform: none;
+    letter-spacing: 1px;
+    color: #ffeccf; /* keep the site palette color */
+    margin-bottom: 22px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+section p {
+    color: #d2c4ae;
+    margin-bottom: 20px;
+    line-height: 2;
+    font-size: 1.15em;
+    font-family: 'Georgia', serif;
+    font-weight: 300;
+}
+
+.character-list, .plot-list, .music-list {
+    list-style: none;
+    padding-left: 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.character-list li, .plot-list li, .music-list li {
+    padding: 25px 20px;
+    color: #d2c4ae;
+    line-height: 1.9;
+    border-bottom: 2px solid #6f553f;
+    font-size: 1.1em;
+    font-family: 'Georgia', serif;
+    transition: all 0.3s ease;
+    border-left: 4px solid #ffeccf;
+}
+
+.character-list li:hover, .plot-list li:hover, .music-list li:hover {
+    padding-left: 30px;
+    color: #ffeccf;
+    border-left-color: #d2c4ae;
+}
+
+.character-list li:last-child, .plot-list li:last-child, .music-list li:last-child {
+    border-bottom: none;
+}
+
+.character-list strong, .plot-list strong, .music-list strong {
+    color: #ffeccf;
+    font-size: 1.1em;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* Songs container and cards */
+.songs-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.song-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.song-card:hover {
+    transform: translateY(-8px);
+}
+
+.song-cover {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.3s ease;
+}
+
+.button{
+    color:#403535;
+    background-color: #ffeccf;
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-weight: 900;
+    text-align: center;
+    font-family: 'Dela Gothic One', sans-serif;
+    background-size: cover;
+}
+
+.button:hover{
+    background-color: #d2c4ae;
+    color:#294023;
+}
+
+.song-card:hover .song-cover {
+    box-shadow: 0 12px 30px #ffeccf58;
+}
+
+.song-title {
+    color: #ffeccf; /* keep the existing color */
+    font-size: 1.15em;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin-top: 10px;
+    letter-spacing: 0.3px;
+}
+
+footer {
+    text-align: center;
+    /* Slightly smaller footer and a bit transparent text */
+    color: rgba(255, 236, 207, 0.82); /* #ffeccf with reduced opacity */
+    padding: 10px 16px;
+    /* Use the same background image as the home header with a darker overlay */
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.75) 0%, rgba(45, 45, 45, 0.75) 100%), url('bgs.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
+    font-family: 'Georgia', serif;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+@keyframes slideAndFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gallery Slideshow */
+.gallery-section {
+    background: #6f553f;
+    padding: 60px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInUp 0.8s ease-out;
+    font-family: 'Cinzel', serif;
+}
+
+.gallery-section h2 {
+    text-align: center;
+    color: #ffeccf;
+    font-size: 1.8em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    font-family: 'Cinzel', serif;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.slideshow-container {
+    position: relative;
+    width: min(86vw, 1100px);
+    max-width: 1100px;
+    height: min(72vh, 800px);
+    max-height: 800px;
+    margin: 20px auto;
+    background-color: rgba(0,0,0,0.30);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.slide.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide img {
+    max-width: 94%;
+    max-height: 94%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+}
+
+/* Make sure images don't block control clicks */
+.slide img {
+    pointer-events: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: #d2c4ae;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.3s ease;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.7);
+    user-select: none;
+    z-index: 60;
+    pointer-events: auto;
+}
+
+.next {
+    right: 0;
+}
+
+.prev {
+    left: 0;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(210, 196, 174, 0.2);
+    color: #ffeccf;
+}
+
+.dots {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 60;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 8px;
+    background-color: #666;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    border: 2px solid #d2c4ae;
+}
+
+.dot.active {
+    background-color: #d2c4ae;
+}
+
+.fade {
+    animation: fade 1s ease-in-out;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0.4;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 0.9em;
+    }
+
+    section {
+        padding: 60px 20px;
+        min-height: auto;
+    }
+
+    header {
+        padding: 80px 20px 40px;
+    }
+
+    .home-title {
+        font-size: 2.5em;
+    }
+
+    .home-subtitle {
+        font-size: 1.5em;
+    }
+
+    section h2 {
+        font-size: 1.8em;
+    }
+}
